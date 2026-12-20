@@ -1,272 +1,526 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087f52">
-<title>Baggira Mobile</title>
+<title>Baggira Lite</title>
+
 <style>
-:root{--green:#087f52;--dark:#075c3d;--light:#e9f8f0;--bg:#f4f8f5;--white:#fff;--text:#18352a;--muted:#718078}
+:root{
+--vert:#087f52;
+--fonce:#075c3d;
+--fond:#f1f6f3;
+--blanc:#fff;
+--texte:#18251e;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-header{background:linear-gradient(135deg,var(--green),var(--dark));color:white;padding:24px 20px 30px;border-radius:0 0 28px 28px}
-.brand{font-size:22px;font-weight:800;letter-spacing:.2px}
-.brand span{color:#b9f4d1}
-header p{margin:8px 0 0;font-size:13px;opacity:.9}
-main{max-width:520px;margin:auto;padding:18px 16px 35px}
-.card{background:white;padding:18px;border-radius:20px;margin-bottom:16px;box-shadow:0 5px 18px #163d2510}
-h2{font-size:18px;margin:0 0 15px}
-h3{font-size:15px;margin:0 0 10px}
-label{display:block;font-size:13px;margin:12px 0 6px;color:var(--muted)}
-input,textarea{width:100%;padding:13px;border:1px solid #dce8e0;border-radius:12px;background:#fbfdfb;outline-color:var(--green)}
-textarea{min-height:80px;resize:vertical}
-.btn{border:0;border-radius:12px;padding:13px 15px;font-weight:700;background:var(--green);color:white;width:100%;margin-top:10px}
-.btn.secondary{background:var(--light);color:var(--dark)}
-.btn.danger{background:#fff0ee;color:#b3261e}
-.hidden{display:none!important}
-.balance{background:linear-gradient(135deg,#087f52,#064c35);color:white;border-radius:20px;padding:21px;margin-bottom:17px}
-.balance small{opacity:.85}
-.amount{font-size:30px;font-weight:800;margin:10px 0}
-.balance .currency{font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.action{background:white;border:1px solid #e0ebe3;border-radius:17px;padding:17px 10px;text-align:center;color:var(--text);font-weight:700;box-shadow:0 3px 10px #163d2508}
-.action .ico{display:block;font-size:27px;margin-bottom:9px}
-.action:active{transform:scale(.98)}
-.muted{font-size:13px;color:var(--muted);line-height:1.5}
-.item{padding:12px 0;border-bottom:1px solid #edf2ee;overflow-wrap:anywhere}
-.item:last-child{border-bottom:0}
-.item strong{display:block;font-size:14px}
-.item small{color:var(--muted);display:block;margin-top:5px}
-.positive{color:var(--green);font-weight:800}
-.negative{color:#c14b40;font-weight:800}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.link{background:none;border:0;color:var(--green);font-weight:700;padding:5px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:10px}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:var(--fond);
+color:var(--texte);
+}
+
+header{
+background:linear-gradient(135deg,#087f52,#075c3d);
+color:white;
+padding:22px 18px;
+border-radius:0 0 22px 22px;
+}
+
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0;font-size:13px}
+
+main{
+max-width:520px;
+margin:auto;
+padding:15px;
+}
+
+.card{
+background:white;
+padding:18px;
+border-radius:16px;
+margin-bottom:15px;
+box-shadow:0 3px 12px #0000000c;
+}
+
+.solde{
+background:linear-gradient(135deg,#087f52,#064b35);
+color:white;
+}
+
+.solde h2{font-size:14px;font-weight:normal}
+.solde strong{font-size:29px}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+button{
+border:0;
+border-radius:10px;
+padding:13px;
+background:var(--vert);
+color:white;
+font-size:14px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.action{
+background:#e5f4ec;
+color:var(--fonce);
+padding:18px 8px;
+}
+
+input,select,textarea{
+width:100%;
+padding:13px;
+border:1px solid #ddd;
+border-radius:9px;
+margin:8px 0 13px;
+font-size:15px;
+background:white;
+}
+
+label{font-size:13px;font-weight:bold}
+
+h2{font-size:18px}
+
+.section{display:none}
+.section.active{display:block}
+
+.menu{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+margin-bottom:15px;
+}
+
+.menu button{
+font-size:12px;
+padding:12px 4px;
+}
+
+.item{
+padding:12px 0;
+border-bottom:1px solid #eee;
+font-size:14px;
+}
+
+footer{
+text-align:center;
+font-size:12px;
+color:#777;
+padding:20px;
+}
+
+.notice{
+background:#fff4d8;
+color:#76520b;
+padding:12px;
+border-radius:10px;
+font-size:12px;
+margin-bottom:12px;
+}
+
+.success{color:green}
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="brand">Baggira <span>Mobile</span></div>
-  <p>Votre portefeuille, vos échanges, simplement.</p>
+<h1>🟢 BAGGIRA LITE</h1>
+<p>Communication et services financiers internationaux</p>
 </header>
 
 <main>
-<section id="login" class="card">
-  <h2>Bienvenue 👋</h2>
-  <p class="muted">Saisissez votre code PIN pour accéder à votre espace.</p>
-  <label for="loginPin">Code PIN à 4 chiffres</label>
-  <input id="loginPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
-  <button class="btn" onclick="login()">Se connecter</button>
-  <p id="loginError" class="muted"></p>
-  <p class="muted">Première démonstration : PIN initial 1234.</p>
+
+<div class="card solde">
+<h2>Mon portefeuille</h2>
+<strong id="balance">250 000 CDF</strong>
+<p>Solde disponible (simulation)</p>
+</div>
+
+<div class="menu">
+<button onclick="show('accueil')">Accueil</button>
+<button onclick="show('envoi')">Envoyer</button>
+<button onclick="show('retrait')">Retrait</button>
+<button onclick="show('international')">International</button>
+<button onclick="show('historique')">Historique</button>
+<button onclick="show('messages')">Messages</button>
+</div>
+
+<!-- ACCUEIL -->
+<section id="accueil" class="section active">
+
+<div class="card">
+<h2>Bienvenue sur Baggira Lite</h2>
+<p>Votre plateforme de communication et de transfert d'argent.</p>
+
+<div class="grid">
+<button class="action" onclick="show('envoi')">💸<br>Envoyer</button>
+<button class="action" onclick="show('retrait')">🏧<br>Retirer</button>
+<button class="action" onclick="show('international')">🌍<br>International</button>
+<button class="action" onclick="show('messages')">💬<br>Messages</button>
+</div>
+</div>
+
+<div class="card">
+<h2>Réseaux disponibles</h2>
+<p>MTN • M-Pesa • Airtel Money</p>
+<p>Orange Money • Afrimoney</p>
+<p>Autres réseaux internationaux</p>
+</div>
+
 </section>
 
-<section id="app" class="hidden">
-  <div class="topline" style="margin:2px 2px 14px">
-    <div><strong>Bonjour ! 👋</strong><div class="muted">Bienvenue dans votre espace</div></div>
-    <button class="link" onclick="logout()">Déconnexion ↗</button>
-  </div>
+<!-- ENVOI -->
+<section id="envoi" class="section">
 
-  <div class="balance">
-    <small>Solde disponible (démonstration)</small>
-    <div class="amount"><span id="balance">250 000</span> <span class="currency">CDF</span></div>
-    <small>Portefeuille Baggira Mobile</small>
-  </div>
+<div class="card">
+<h2>💸 Envoyer de l'argent</h2>
 
-  <div class="grid">
-    <button class="action" onclick="showPage('send')"><span class="ico">📤</span>Envoyer</button>
-    <button class="action" onclick="showPage('receive')"><span class="ico">📥</span>Recevoir</button>
-    <button class="action" onclick="showPage('messages')"><span class="ico">💬</span>Messages</button>
-    <button class="action" onclick="showPage('wallet')"><span class="ico">👛</span>Portefeuille</button>
-  </div>
+<form onsubmit="transaction(event,'Envoi')">
 
-  <section id="homePage" class="card" style="margin-top:17px">
-    <div class="topline"><h2>Activité récente</h2><button class="link" onclick="showPage('wallet')">Tout voir</button></div>
-    <div id="recent"></div>
-  </section>
+<label>Nom du bénéficiaire</label>
+<input id="beneficiaire" required placeholder="Nom complet">
 
-  <section id="sendPage" class="card hidden">
-    <h2>📤 Envoyer de l'argent</h2>
-    <p class="muted">Simulation uniquement : aucun argent réel n'est transféré.</p>
-    <label>Nom du destinataire</label><input id="recipient" placeholder="Ex. : Alex">
-    <label>Montant en CDF</label><input id="sendAmount" type="number" min="1" placeholder="Ex. : 5000">
-    <button class="btn" onclick="sendMoney()">Confirmer l'envoi fictif</button>
-    <button class="btn secondary" onclick="showPage('home')">Retour à l'accueil</button>
-  </section>
+<label>Numéro du bénéficiaire</label>
+<input id="numero" required placeholder="+243...">
 
-  <section id="receivePage" class="card hidden">
-    <h2>📥 Recevoir de l'argent</h2>
-    <p class="muted">Ajoutez un montant fictif à votre portefeuille pour tester l'application.</p>
-    <label>Nom de l'expéditeur</label><input id="sender" placeholder="Ex. : Marie">
-    <label>Montant en CDF</label><input id="receiveAmount" type="number" min="1" placeholder="Ex. : 10000">
-    <button class="btn" onclick="receiveMoney()">Simuler la réception</button>
-    <button class="btn secondary" onclick="showPage('home')">Retour à l'accueil</button>
-  </section>
+<label>Réseau</label>
+<select id="reseau">
+<option>MTN Mobile Money</option>
+<option>M-Pesa</option>
+<option>Airtel Money</option>
+<option>Orange Money</option>
+<option>Afrimoney</option>
+<option>Autre réseau</option>
+</select>
 
-  <section id="messagesPage" class="card hidden">
-    <h2>💬 Messages</h2>
-    <p class="muted">Les messages sont enregistrés sur cet appareil uniquement. Ils ne sont pas envoyés à d'autres utilisateurs.</p>
-    <label>Votre message</label><textarea id="messageText" placeholder="Écrivez votre message..."></textarea>
-    <button class="btn" onclick="sendMessage()">Enregistrer le message</button>
-    <div id="messageList" style="margin-top:12px"></div>
-    <button class="btn secondary" onclick="showPage('home')">Retour à l'accueil</button>
-  </section>
+<label>Montant (CDF)</label>
+<input id="montant" type="number" min="1" required>
 
-  <section id="walletPage" class="card hidden">
-    <h2>👛 Mon portefeuille</h2>
-    <p class="muted">Solde de démonstration</p>
-    <h2><span id="walletBalance">250 000</span> CDF</h2>
-    <div class="topline"><h3>Historique des opérations</h3><button class="link" onclick="clearHistory()">Effacer</button></div>
-    <div id="history"></div>
-    <hr style="border:0;border-top:1px solid #edf2ee;margin:18px 0">
-    <h3>Sécurité</h3>
-    <label>Nouveau PIN à 4 chiffres</label><input id="newPin" type="password" inputmode="numeric" maxlength="4" placeholder="Nouveau PIN">
-    <label>Confirmer le nouveau PIN</label><input id="confirmPin" type="password" inputmode="numeric" maxlength="4" placeholder="Confirmer le PIN">
-    <button class="btn" onclick="changePin()">Changer mon PIN</button>
-    <button class="btn secondary" onclick="showPage('home')">Retour à l'accueil</button>
-  </section>
+<button type="submit">Confirmer l'envoi</button>
+</form>
+</div>
 </section>
 
-<footer>Baggira Mobile · Prototype de démonstration · Aucun service bancaire réel</footer>
+<!-- RETRAIT -->
+<section id="retrait" class="section">
+
+<div class="card">
+<h2>🏧 Retrait d'argent</h2>
+
+<form onsubmit="transaction(event,'Retrait')">
+
+<label>Choisir le réseau</label>
+<select id="reseauRetrait">
+<option>MTN Mobile Money</option>
+<option>M-Pesa</option>
+<option>Airtel Money</option>
+<option>Orange Money</option>
+<option>Afrimoney</option>
+<option>Autre réseau</option>
+</select>
+
+<label>Numéro de retrait</label>
+<input id="numeroRetrait" required placeholder="+243...">
+
+<label>Montant (CDF)</label>
+<input id="montantRetrait" type="number" min="1" required>
+
+<button type="submit">Demander le retrait</button>
+</form>
+</div>
+</section>
+
+<!-- INTERNATIONAL -->
+<section id="international" class="section">
+
+<div class="card">
+<h2>🌍 Transfert international</h2>
+
+<div class="notice">
+Fonction de démonstration. Les transferts réels nécessitent un partenaire financier agréé.
+</div>
+
+<form onsubmit="international(event)">
+
+<label>Pays de destination</label>
+<select id="pays">
+<option>République démocratique du Congo</option>
+<option>Rwanda</option>
+<option>Burundi</option>
+<option>Ouganda</option>
+<option>Kenya</option>
+<option>Tanzanie</option>
+<option>Afrique du Sud</option>
+<option>Cameroun</option>
+<option>Côte d'Ivoire</option>
+<option>France</option>
+<option>Belgique</option>
+<option>États-Unis</option>
+<option>Canada</option>
+<option>Autre pays</option>
+</select>
+
+<label>Réseau de destination</label>
+<select id="reseauInternational">
+<option>MTN Mobile Money</option>
+<option>M-Pesa</option>
+<option>Airtel Money</option>
+<option>Orange Money</option>
+<option>Afrimoney</option>
+<option>Virement bancaire</option>
+<option>Autre réseau</option>
+</select>
+
+<label>Numéro du bénéficiaire</label>
+<input id="numeroInternational" required>
+
+<label>Montant (CDF)</label>
+<input id="montantInternational" type="number" min="1" required>
+
+<button type="submit">Continuer</button>
+</form>
+</div>
+
+</section>
+
+<!-- HISTORIQUE -->
+<section id="historique" class="section">
+
+<div class="card">
+<h2>📋 Historique des opérations</h2>
+<div id="history">
+<p>Aucune opération pour le moment.</p>
+</div>
+</div>
+
+</section>
+
+<!-- MESSAGES -->
+<section id="messages" class="section">
+
+<div class="card">
+<h2>💬 Messagerie Baggira</h2>
+
+<label>Nom du contact</label>
+<input id="contact" placeholder="Nom du contact">
+
+<label>Votre message</label>
+<textarea id="message" placeholder="Écrire un message..."></textarea>
+
+<button onclick="sendMessage()">Envoyer le message</button>
+
+<div id="conversation"></div>
+</div>
+
+</section>
+
+<footer>
+Baggira Lite © 2026<br>
+Connecter le monde, simplifier les échanges.
+</footer>
+
 </main>
 
 <script>
-const DATA_KEY='baggira_demo_v2';
-const PIN_KEY='baggira_demo_pin_v1';
-const SESSION_KEY='baggira_logged_in';
 
-function readData(){
-  try{
-    const d=JSON.parse(localStorage.getItem(DATA_KEY)||'null');
-    if(d && typeof d==='object'){
-      const balance=Number(d.balance ?? d.solde ?? 250000);
-      const history=Array.isArray(d.history)?d.history:
-        Array.isArray(d.transactions)?d.transactions:[];
-      return {...d,balance,history};
-    }
-  }catch(e){}
-  return {balance:250000,history:[],messages:[]};
-}
-let data=readData();
-if(!Array.isArray(data.messages)) data.messages=[];
+let balance=250000;
 
-function saveData(){localStorage.setItem(DATA_KEY,JSON.stringify(data))}
-function fmt(n){return Number(n).toLocaleString('fr-FR',{maximumFractionDigits:0})}
-function pinValue(){return localStorage.getItem(PIN_KEY)||'1234'}
-function login(){
-  const p=document.getElementById('loginPin').value;
-  if(p===pinValue()){
-    localStorage.setItem(SESSION_KEY,'yes');
-    document.getElementById('loginError').textContent='';
-    document.getElementById('login').classList.add('hidden');
-    document.getElementById('app').classList.remove('hidden');
-    render();
-  }else{
-    document.getElementById('loginError').textContent='Code PIN incorrect. Réessayez.';
-  }
+let operations=JSON.parse(
+localStorage.getItem("baggira_operations")||"[]"
+);
+
+let messages=JSON.parse(
+localStorage.getItem("baggira_messages")||"[]"
+);
+
+function show(id){
+
+document.querySelectorAll(".section")
+.forEach(s=>s.classList.remove("active"));
+
+document.getElementById(id)
+.classList.add("active");
+
 }
-function logout(){
-  localStorage.removeItem(SESSION_KEY);
-  document.getElementById('app').classList.add('hidden');
-  document.getElementById('login').classList.remove('hidden');
-  document.getElementById('loginPin').value='';
+
+function updateBalance(){
+
+document.getElementById("balance").innerText=
+balance.toLocaleString("fr-FR")+" CDF";
+
 }
-function showPage(name){
-  ['home','send','receive','messages','wallet'].forEach(p=>{
-    document.getElementById(p+'Page').classList.toggle('hidden',p!=='home'&&p!==name);
-  });
-  if(name==='home') document.getElementById('homePage').classList.remove('hidden');
-  if(name!=='home') document.getElementById('homePage').classList.add('hidden');
-  render();
+
+function save(){
+
+localStorage.setItem(
+"baggira_operations",
+JSON.stringify(operations)
+);
+
 }
-function addHistory(type,name,amount){
-  data.history.unshift({type,name,amount,date:new Date().toLocaleString('fr-FR')});
-  saveData();render();
+
+function renderHistory(){
+
+let box=document.getElementById("history");
+
+if(!operations.length){
+box.innerHTML="<p>Aucune opération pour le moment.</p>";
+return;
 }
-function sendMoney(){
-  const name=document.getElementById('recipient').value.trim();
-  const amount=Number(document.getElementById('sendAmount').value);
-  if(!name||!Number.isFinite(amount)||amount<=0)return alert('Entrez un destinataire et un montant valide.');
-  if(amount>data.balance)return alert('Solde insuffisant.');
-  data.balance-=amount;addHistory('Envoi',name,-amount);
-  document.getElementById('recipient').value='';
-  document.getElementById('sendAmount').value='';
-  alert('Envoi fictif enregistré. Aucun argent réel n’a été transféré.');
-  showPage('home');
+
+box.innerHTML=operations.map(o=>`
+<div class="item">
+<strong>${o.type}</strong><br>
+${o.detail}<br>
+${o.montant.toLocaleString("fr-FR")} CDF<br>
+<small>${o.date}</small>
+</div>
+`).join("");
+
 }
-function receiveMoney(){
-  const name=document.getElementById('sender').value.trim();
-  const amount=Number(document.getElementById('receiveAmount').value);
-  if(!name||!Number.isFinite(amount)||amount<=0)return alert('Entrez un expéditeur et un montant valide.');
-  data.balance+=amount;addHistory('Réception',name,amount);
-  document.getElementById('sender').value='';
-  document.getElementById('receiveAmount').value='';
-  alert('Réception fictive enregistrée.');
-  showPage('home');
+
+function transaction(e,type){
+
+e.preventDefault();
+
+let amount=type==="Envoi"
+?Number(document.getElementById("montant").value)
+:Number(document.getElementById("montantRetrait").value);
+
+let detail=type==="Envoi"
+?document.getElementById("reseau").value+
+" - "+document.getElementById("numero").value
+:document.getElementById("reseauRetrait").value+
+" - "+document.getElementById("numeroRetrait").value;
+
+if(amount<=0 || amount>balance){
+alert("Solde insuffisant ou montant invalide.");
+return;
 }
+
+if(!confirm(
+"Simulation de "+type+
+" de "+amount+" CDF. Continuer ?"
+))return;
+
+balance-=amount;
+
+operations.unshift({
+type:type+" (simulation)",
+detail:detail,
+montant:amount,
+date:new Date().toLocaleString("fr-FR")
+});
+
+save();
+renderHistory();
+updateBalance();
+
+alert("Opération simulée avec succès.");
+
+e.target.reset();
+
+show("historique");
+
+}
+
+function international(e){
+
+e.preventDefault();
+
+let amount=Number(
+document.getElementById("montantInternational").value
+);
+
+if(amount<=0 || amount>balance){
+alert("Montant invalide ou solde insuffisant.");
+return;
+}
+
+alert(
+"Demande de démonstration enregistrée.\n"+
+"Destination : "+document.getElementById("pays").value+
+"\nRéseau : "+
+document.getElementById("reseauInternational").value+
+"\nAucun argent n'a été transféré."
+);
+
+operations.unshift({
+type:"Transfert international (simulation)",
+detail:document.getElementById("pays").value+
+" - "+document.getElementById("reseauInternational").value,
+montant:amount,
+date:new Date().toLocaleString("fr-FR")
+});
+
+save();
+renderHistory();
+
+e.target.reset();
+
+show("historique");
+
+}
+
 function sendMessage(){
-  const text=document.getElementById('messageText').value.trim();
-  if(!text)return alert('Écrivez d’abord un message.');
-  data.messages.unshift({text,date:new Date().toLocaleString('fr-FR')});
-  saveData();document.getElementById('messageText').value='';renderMessages();
+
+let contact=document.getElementById("contact").value;
+let message=document.getElementById("message").value;
+
+if(!contact || !message){
+alert("Remplissez les champs.");
+return;
 }
+
+messages.unshift({
+contact:contact,
+message:message,
+date:new Date().toLocaleString("fr-FR")
+});
+
+localStorage.setItem(
+"baggira_messages",
+JSON.stringify(messages)
+);
+
+renderMessages();
+
+document.getElementById("message").value="";
+
+}
+
 function renderMessages(){
-  const el=document.getElementById('messageList');
-  el.innerHTML='';
-  if(!data.messages.length){el.innerHTML='<p class="muted">Aucun message pour le moment.</p>';return}
-  data.messages.forEach(m=>{
-    const div=document.createElement('div');div.className='item';
-    const strong=document.createElement('strong');strong.textContent=m.text;
-    const small=document.createElement('small');small.textContent=m.date||'';
-    div.append(strong,small);el.appendChild(div);
-  });
+
+let box=document.getElementById("conversation");
+
+box.innerHTML=messages.map(m=>`
+<div class="item">
+<strong>${m.contact}</strong><br>
+${m.message}<br>
+<small>${m.date}</small>
+</div>
+`).join("");
+
 }
-function renderHistory(target,items){
-  const el=document.getElementById(target);el.innerHTML='';
-  if(!items.length){el.innerHTML='<p class="muted">Aucune opération pour le moment.</p>';return}
-  items.forEach(h=>{
-    const div=document.createElement('div');div.className='item';
-    const line=document.createElement('div');line.className='topline';
-    const left=document.createElement('strong');left.textContent=(h.type||h.label||'Opération')+' · '+(h.name||h.recipient||'');
-    const val=document.createElement('span');
-    const amount=Number(h.amount ?? h.montant ?? 0);
-    val.className=amount>=0?'positive':'negative';
-    val.textContent=(amount>0?'+':'')+fmt(amount)+' CDF';
-    const small=document.createElement('small');small.textContent=h.date||h.createdAt||'';
-    line.append(left,val);div.append(line,small);el.appendChild(div);
-  });
-}
-function render(){
-  document.getElementById('balance').textContent=fmt(data.balance);
-  document.getElementById('walletBalance').textContent=fmt(data.balance);
-  renderHistory('recent',data.history.slice(0,3));
-  renderHistory('history',data.history);
-  renderMessages();
-}
-function changePin(){
-  const p=document.getElementById('newPin').value;
-  const c=document.getElementById('confirmPin').value;
-  if(!/^\d{4}$/.test(p))return alert('Le PIN doit contenir exactement 4 chiffres.');
-  if(p!==c)return alert('Les deux codes PIN ne correspondent pas.');
-  localStorage.setItem(PIN_KEY,p);
-  document.getElementById('newPin').value='';
-  document.getElementById('confirmPin').value='';
-  alert('PIN modifié avec succès.');
-}
-function clearHistory(){
-  if(confirm('Effacer l’historique enregistré sur cet appareil ?')){
-    data.history=[];saveData();render();
-  }
-}
-if(localStorage.getItem(SESSION_KEY)==='yes'){
-  document.getElementById('login').classList.add('hidden');
-  document.getElementById('app').classList.remove('hidden');
-  render();
-}
+
+updateBalance();
+renderHistory();
+renderMessages();
+
 </script>
+
 </body>
 </html>
-  
