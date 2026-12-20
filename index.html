@@ -2,135 +2,32 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#087f52">
-<title>Baggira Lite</title>
+<title>BAGGIRA LITE 2.0</title>
 
 <style>
-:root{
---vert:#087f52;
---fonce:#075c3d;
---fond:#f1f6f3;
---blanc:#fff;
---texte:#18251e;
-}
-
 *{box-sizing:border-box}
-
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:var(--fond);
-color:var(--texte);
-}
-
-header{
-background:linear-gradient(135deg,#087f52,#075c3d);
-color:white;
-padding:22px 18px;
-border-radius:0 0 22px 22px;
-}
-
-header h1{margin:0;font-size:25px}
-header p{margin:7px 0 0;font-size:13px}
-
-main{
-max-width:520px;
-margin:auto;
-padding:15px;
-}
-
-.card{
-background:white;
-padding:18px;
-border-radius:16px;
-margin-bottom:15px;
-box-shadow:0 3px 12px #0000000c;
-}
-
-.solde{
-background:linear-gradient(135deg,#087f52,#064b35);
-color:white;
-}
-
-.solde h2{font-size:14px;font-weight:normal}
-.solde strong{font-size:29px}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:10px;
-}
-
-button{
-border:0;
-border-radius:10px;
-padding:13px;
-background:var(--vert);
-color:white;
-font-size:14px;
-font-weight:bold;
-cursor:pointer;
-}
-
-.action{
-background:#e5f4ec;
-color:var(--fonce);
-padding:18px 8px;
-}
-
-input,select,textarea{
-width:100%;
-padding:13px;
-border:1px solid #ddd;
-border-radius:9px;
-margin:8px 0 13px;
-font-size:15px;
-background:white;
-}
-
+body{margin:0;font-family:Arial;background:#f1f6f3;color:#17251d}
+header{background:#087f52;color:white;padding:22px;border-radius:0 0 22px 22px}
+header h1{margin:0}
+main{max-width:550px;margin:auto;padding:14px}
+.card{background:white;padding:17px;border-radius:16px;margin-bottom:14px;box-shadow:0 3px 12px #0001}
+.balance{background:linear-gradient(135deg,#087f52,#06472f);color:white}
+.balance strong{font-size:30px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:15px}
+button{border:0;padding:13px;border-radius:10px;background:#087f52;color:white;font-weight:bold;cursor:pointer}
+nav button{font-size:12px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;margin:8px 0 14px;font-size:15px}
 label{font-size:13px;font-weight:bold}
-
-h2{font-size:18px}
-
-.section{display:none}
-.section.active{display:block}
-
-.menu{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:8px;
-margin-bottom:15px;
-}
-
-.menu button{
-font-size:12px;
-padding:12px 4px;
-}
-
-.item{
-padding:12px 0;
-border-bottom:1px solid #eee;
-font-size:14px;
-}
-
-footer{
-text-align:center;
-font-size:12px;
-color:#777;
-padding:20px;
-}
-
-.notice{
-background:#fff4d8;
-color:#76520b;
-padding:12px;
-border-radius:10px;
-font-size:12px;
-margin-bottom:12px;
-}
-
-.success{color:green}
+.page{display:none}
+.page.active{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.action{background:#e4f3eb;color:#087f52;padding:19px}
+.item{padding:12px;border-bottom:1px solid #eee;font-size:14px}
+.small{font-size:12px;color:#777}
+.warning{background:#fff2cf;padding:12px;border-radius:10px;font-size:12px;color:#72520a}
+footer{text-align:center;color:#777;padding:20px;font-size:12px}
 </style>
 </head>
 
@@ -138,66 +35,72 @@ margin-bottom:12px;
 
 <header>
 <h1>🟢 BAGGIRA LITE</h1>
-<p>Communication et services financiers internationaux</p>
+<p>Connecter le monde, simplifier les échanges.</p>
 </header>
 
 <main>
 
-<div class="card solde">
-<h2>Mon portefeuille</h2>
+<div class="card balance">
+<p>MON PORTEFEUILLE</p>
 <strong id="balance">250 000 CDF</strong>
-<p>Solde disponible (simulation)</p>
+<p>Solde de démonstration</p>
 </div>
 
-<div class="menu">
-<button onclick="show('accueil')">Accueil</button>
-<button onclick="show('envoi')">Envoyer</button>
-<button onclick="show('retrait')">Retrait</button>
-<button onclick="show('international')">International</button>
-<button onclick="show('historique')">Historique</button>
-<button onclick="show('messages')">Messages</button>
-</div>
+<nav>
+<button onclick="openPage('home')">Accueil</button>
+<button onclick="openPage('wallet')">Portefeuille</button>
+<button onclick="openPage('transfer')">Envoyer</button>
+<button onclick="openPage('withdraw')">Retrait</button>
+<button onclick="openPage('world')">International</button>
+<button onclick="openPage('chat')">Messages</button>
+<button onclick="openPage('calls')">Appels</button>
+<button onclick="openPage('files')">Fichiers</button>
+<button onclick="openPage('history')">Historique</button>
+<button onclick="openPage('account')">Mon compte</button>
+</nav>
 
 <!-- ACCUEIL -->
-<section id="accueil" class="section active">
-
+<section id="home" class="page active">
 <div class="card">
-<h2>Bienvenue sur Baggira Lite</h2>
-<p>Votre plateforme de communication et de transfert d'argent.</p>
-
+<h2>Bienvenue sur BAGGIRA LITE</h2>
+<p>Votre plateforme de communication et de services financiers.</p>
 <div class="grid">
-<button class="action" onclick="show('envoi')">💸<br>Envoyer</button>
-<button class="action" onclick="show('retrait')">🏧<br>Retirer</button>
-<button class="action" onclick="show('international')">🌍<br>International</button>
-<button class="action" onclick="show('messages')">💬<br>Messages</button>
+<button class="action" onclick="openPage('transfer')">💸<br>Envoyer</button>
+<button class="action" onclick="openPage('withdraw')">🏧<br>Retirer</button>
+<button class="action" onclick="openPage('world')">🌍<br>International</button>
+<button class="action" onclick="openPage('chat')">💬<br>Discuter</button>
 </div>
 </div>
 
 <div class="card">
-<h2>Réseaux disponibles</h2>
+<h3>Nos réseaux</h3>
 <p>MTN • M-Pesa • Airtel Money</p>
 <p>Orange Money • Afrimoney</p>
 <p>Autres réseaux internationaux</p>
 </div>
-
 </section>
 
-<!-- ENVOI -->
-<section id="envoi" class="section">
+<!-- PORTEFEUILLE -->
+<section id="wallet" class="page">
+<div class="card">
+<h2>💰 Mon portefeuille</h2>
+<h2 id="walletBalance">250 000 CDF</h2>
+<p>Monnaie principale : CDF</p>
+<p>Devise de démonstration : USD, EUR, CDF, RWF, BIF, UGX, KES.</p>
+</div>
+</section>
 
+<!-- TRANSFERT -->
+<section id="transfer" class="page">
 <div class="card">
 <h2>💸 Envoyer de l'argent</h2>
-
-<form onsubmit="transaction(event,'Envoi')">
-
+<form onsubmit="money(event,'Envoi')">
 <label>Nom du bénéficiaire</label>
-<input id="beneficiaire" required placeholder="Nom complet">
-
-<label>Numéro du bénéficiaire</label>
-<input id="numero" required placeholder="+243...">
-
+<input id="recipient" required>
+<label>Numéro de téléphone</label>
+<input id="phone" required placeholder="+243...">
 <label>Réseau</label>
-<select id="reseau">
+<select id="network">
 <option>MTN Mobile Money</option>
 <option>M-Pesa</option>
 <option>Airtel Money</option>
@@ -205,25 +108,20 @@ margin-bottom:12px;
 <option>Afrimoney</option>
 <option>Autre réseau</option>
 </select>
-
-<label>Montant (CDF)</label>
-<input id="montant" type="number" min="1" required>
-
-<button type="submit">Confirmer l'envoi</button>
+<label>Montant CDF</label>
+<input id="amount" type="number" min="1" required>
+<button>Confirmer le transfert simulé</button>
 </form>
 </div>
 </section>
 
 <!-- RETRAIT -->
-<section id="retrait" class="section">
-
+<section id="withdraw" class="page">
 <div class="card">
-<h2>🏧 Retrait d'argent</h2>
-
-<form onsubmit="transaction(event,'Retrait')">
-
-<label>Choisir le réseau</label>
-<select id="reseauRetrait">
+<h2>🏧 Retrait</h2>
+<form onsubmit="money(event,'Retrait')">
+<label>Réseau</label>
+<select id="withdrawNetwork">
 <option>MTN Mobile Money</option>
 <option>M-Pesa</option>
 <option>Airtel Money</option>
@@ -231,33 +129,24 @@ margin-bottom:12px;
 <option>Afrimoney</option>
 <option>Autre réseau</option>
 </select>
-
-<label>Numéro de retrait</label>
-<input id="numeroRetrait" required placeholder="+243...">
-
-<label>Montant (CDF)</label>
-<input id="montantRetrait" type="number" min="1" required>
-
-<button type="submit">Demander le retrait</button>
+<label>Numéro</label>
+<input id="withdrawPhone" required>
+<label>Montant CDF</label>
+<input id="withdrawAmount" type="number" min="1" required>
+<button>Demander un retrait simulé</button>
 </form>
 </div>
 </section>
 
 <!-- INTERNATIONAL -->
-<section id="international" class="section">
-
+<section id="world" class="page">
 <div class="card">
 <h2>🌍 Transfert international</h2>
-
-<div class="notice">
-Fonction de démonstration. Les transferts réels nécessitent un partenaire financier agréé.
-</div>
-
+<div class="warning">Mode démonstration : aucun argent réel ne sera transféré.</div>
 <form onsubmit="international(event)">
-
 <label>Pays de destination</label>
-<select id="pays">
-<option>République démocratique du Congo</option>
+<select id="country">
+<option>RDC</option>
 <option>Rwanda</option>
 <option>Burundi</option>
 <option>Ouganda</option>
@@ -268,219 +157,206 @@ Fonction de démonstration. Les transferts réels nécessitent un partenaire fin
 <option>Côte d'Ivoire</option>
 <option>France</option>
 <option>Belgique</option>
-<option>États-Unis</option>
 <option>Canada</option>
+<option>États-Unis</option>
 <option>Autre pays</option>
 </select>
-
-<label>Réseau de destination</label>
-<select id="reseauInternational">
+<label>Réseau</label>
+<select id="worldNetwork">
 <option>MTN Mobile Money</option>
 <option>M-Pesa</option>
 <option>Airtel Money</option>
 <option>Orange Money</option>
 <option>Afrimoney</option>
 <option>Virement bancaire</option>
-<option>Autre réseau</option>
+<option>Autre</option>
 </select>
-
-<label>Numéro du bénéficiaire</label>
-<input id="numeroInternational" required>
-
-<label>Montant (CDF)</label>
-<input id="montantInternational" type="number" min="1" required>
-
-<button type="submit">Continuer</button>
+<label>Numéro bénéficiaire</label>
+<input id="worldPhone" required>
+<label>Montant CDF</label>
+<input id="worldAmount" type="number" min="1" required>
+<button>Simuler le transfert</button>
 </form>
 </div>
-
-</section>
-
-<!-- HISTORIQUE -->
-<section id="historique" class="section">
-
-<div class="card">
-<h2>📋 Historique des opérations</h2>
-<div id="history">
-<p>Aucune opération pour le moment.</p>
-</div>
-</div>
-
 </section>
 
 <!-- MESSAGES -->
-<section id="messages" class="section">
-
+<section id="chat" class="page">
 <div class="card">
 <h2>💬 Messagerie Baggira</h2>
-
-<label>Nom du contact</label>
+<label>Contact</label>
 <input id="contact" placeholder="Nom du contact">
-
-<label>Votre message</label>
+<label>Message</label>
 <textarea id="message" placeholder="Écrire un message..."></textarea>
-
-<button onclick="sendMessage()">Envoyer le message</button>
-
-<div id="conversation"></div>
+<button onclick="sendMessage()">Envoyer</button>
+<div id="messages"></div>
 </div>
+</section>
 
+<!-- APPELS -->
+<section id="calls" class="page">
+<div class="card">
+<h2>📞 Appels</h2>
+<label>Numéro du contact</label>
+<input id="callNumber" placeholder="+243...">
+<button onclick="call('tel')">📞 Appel vocal</button>
+<br><br>
+<button onclick="call('video')">🎥 Ouvrir un appel vidéo</button>
+<p class="small">Ces boutons ouvrent les applications disponibles sur votre téléphone. Les appels vidéo entre utilisateurs Baggira nécessiteront un service de communication en ligne.</p>
+</div>
+</section>
+
+<!-- FICHIERS -->
+<section id="files" class="page">
+<div class="card">
+<h2>📁 Partager un fichier</h2>
+<input type="file" id="fileInput" multiple>
+<button onclick="shareFiles()">Partager</button>
+<div id="fileResult"></div>
+</div>
+</section>
+
+<!-- HISTORIQUE -->
+<section id="history" class="page">
+<div class="card">
+<h2>📊 Historique</h2>
+<div id="transactions">Aucune transaction.</div>
+</div>
+</section>
+
+<!-- COMPTE -->
+<section id="account" class="page">
+<div class="card">
+<h2>👤 Mon compte</h2>
+<label>Nom complet</label>
+<input id="username" placeholder="Votre nom">
+<label>Téléphone</label>
+<input id="userphone" placeholder="+243...">
+<label>Code PIN local</label>
+<input id="pin" type="password" maxlength="4" inputmode="numeric" placeholder="4 chiffres">
+<button onclick="saveAccount()">Enregistrer</button>
+<p id="accountResult"></p>
+<div class="warning">Ce code est une démonstration locale, pas une authentification bancaire sécurisée.</div>
+</div>
 </section>
 
 <footer>
-Baggira Lite © 2026<br>
-Connecter le monde, simplifier les échanges.
+BAGGIRA MOBILE INTERNATIONAL<br>
+BAGGIRA LITE 2.0 © 2026
 </footer>
 
 </main>
 
 <script>
 
-let balance=250000;
+let balance=Number(localStorage.getItem("bag_balance")||250000);
 
-let operations=JSON.parse(
-localStorage.getItem("baggira_operations")||"[]"
-);
+let transactions=JSON.parse(localStorage.getItem("bag_transactions")||"[]");
 
-let messages=JSON.parse(
-localStorage.getItem("baggira_messages")||"[]"
-);
+let messages=JSON.parse(localStorage.getItem("bag_messages")||"[]");
 
-function show(id){
-
-document.querySelectorAll(".section")
-.forEach(s=>s.classList.remove("active"));
-
-document.getElementById(id)
-.classList.add("active");
-
+function openPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
 }
 
 function updateBalance(){
-
-document.getElementById("balance").innerText=
-balance.toLocaleString("fr-FR")+" CDF";
-
+let value=balance.toLocaleString("fr-FR")+" CDF";
+document.getElementById("balance").innerText=value;
+document.getElementById("walletBalance").innerText=value;
+localStorage.setItem("bag_balance",balance);
 }
 
-function save(){
-
-localStorage.setItem(
-"baggira_operations",
-JSON.stringify(operations)
-);
-
+function saveTransactions(){
+localStorage.setItem("bag_transactions",JSON.stringify(transactions));
+renderHistory();
 }
 
-function renderHistory(){
-
-let box=document.getElementById("history");
-
-if(!operations.length){
-box.innerHTML="<p>Aucune opération pour le moment.</p>";
-return;
-}
-
-box.innerHTML=operations.map(o=>`
-<div class="item">
-<strong>${o.type}</strong><br>
-${o.detail}<br>
-${o.montant.toLocaleString("fr-FR")} CDF<br>
-<small>${o.date}</small>
-</div>
-`).join("");
-
-}
-
-function transaction(e,type){
-
+function money(e,type){
 e.preventDefault();
 
-let amount=type==="Envoi"
-?Number(document.getElementById("montant").value)
-:Number(document.getElementById("montantRetrait").value);
+let amount=Number(type==="Envoi"?
+document.getElementById("amount").value:
+document.getElementById("withdrawAmount").value);
 
-let detail=type==="Envoi"
-?document.getElementById("reseau").value+
-" - "+document.getElementById("numero").value
-:document.getElementById("reseauRetrait").value+
-" - "+document.getElementById("numeroRetrait").value;
+let detail=type==="Envoi"?
+document.getElementById("network").value+" - "+document.getElementById("phone").value:
+document.getElementById("withdrawNetwork").value+" - "+document.getElementById("withdrawPhone").value;
 
-if(amount<=0 || amount>balance){
+if(amount<=0||amount>balance){
 alert("Solde insuffisant ou montant invalide.");
 return;
 }
 
-if(!confirm(
-"Simulation de "+type+
-" de "+amount+" CDF. Continuer ?"
-))return;
+if(!confirm("Confirmer cette simulation de "+type+" ?"))return;
 
 balance-=amount;
 
-operations.unshift({
-type:type+" (simulation)",
+transactions.unshift({
+type:type+" (SIMULATION)",
 detail:detail,
-montant:amount,
+amount:amount,
 date:new Date().toLocaleString("fr-FR")
 });
 
-save();
-renderHistory();
+saveTransactions();
 updateBalance();
 
-alert("Opération simulée avec succès.");
-
+alert("Simulation enregistrée. Aucun argent réel transféré.");
 e.target.reset();
-
-show("historique");
-
+openPage("history");
 }
 
 function international(e){
-
 e.preventDefault();
 
-let amount=Number(
-document.getElementById("montantInternational").value
-);
+let amount=Number(document.getElementById("worldAmount").value);
 
-if(amount<=0 || amount>balance){
-alert("Montant invalide ou solde insuffisant.");
+if(amount<=0||amount>balance){
+alert("Solde insuffisant.");
 return;
 }
 
-alert(
-"Demande de démonstration enregistrée.\n"+
-"Destination : "+document.getElementById("pays").value+
-"\nRéseau : "+
-document.getElementById("reseauInternational").value+
-"\nAucun argent n'a été transféré."
-);
+balance-=amount;
 
-operations.unshift({
-type:"Transfert international (simulation)",
-detail:document.getElementById("pays").value+
-" - "+document.getElementById("reseauInternational").value,
-montant:amount,
+transactions.unshift({
+type:"International (SIMULATION)",
+detail:document.getElementById("country").value+" / "+document.getElementById("worldNetwork").value,
+amount:amount,
 date:new Date().toLocaleString("fr-FR")
 });
 
-save();
-renderHistory();
+saveTransactions();
+updateBalance();
 
+alert("Simulation enregistrée. Aucun argent réel transféré.");
 e.target.reset();
+openPage("history");
+}
 
-show("historique");
+function renderHistory(){
+let box=document.getElementById("transactions");
 
+if(!transactions.length){
+box.innerHTML="Aucune transaction.";
+return;
+}
+
+box.innerHTML=transactions.map(t=>`
+<div class="item">
+<strong>${t.type}</strong><br>
+${t.detail}<br>
+${t.amount.toLocaleString("fr-FR")} CDF<br>
+<small>${t.date}</small>
+</div>
+`).join("");
 }
 
 function sendMessage(){
+let contact=document.getElementById("contact").value.trim();
+let message=document.getElementById("message").value.trim();
 
-let contact=document.getElementById("contact").value;
-let message=document.getElementById("message").value;
-
-if(!contact || !message){
+if(!contact||!message){
 alert("Remplissez les champs.");
 return;
 }
@@ -491,29 +367,77 @@ message:message,
 date:new Date().toLocaleString("fr-FR")
 });
 
-localStorage.setItem(
-"baggira_messages",
-JSON.stringify(messages)
-);
-
+localStorage.setItem("bag_messages",JSON.stringify(messages));
 renderMessages();
-
 document.getElementById("message").value="";
-
 }
 
 function renderMessages(){
-
-let box=document.getElementById("conversation");
-
-box.innerHTML=messages.map(m=>`
+document.getElementById("messages").innerHTML=messages.map(m=>`
 <div class="item">
 <strong>${m.contact}</strong><br>
 ${m.message}<br>
 <small>${m.date}</small>
 </div>
 `).join("");
+}
 
+function call(type){
+let number=document.getElementById("callNumber").value.trim();
+
+if(!number){
+alert("Entrez un numéro.");
+return;
+}
+
+if(type==="tel"){
+location.href="tel:"+number;
+}else{
+alert("Pour un appel vidéo Baggira entre utilisateurs, un service vidéo en ligne doit être connecté.");
+}
+}
+
+async function shareFiles(){
+let files=document.getElementById("fileInput").files;
+
+if(!files.length){
+alert("Choisissez un fichier.");
+return;
+}
+
+if(navigator.share && navigator.canShare){
+let data={files:Array.from(files)};
+if(navigator.canShare(data)){
+try{
+await navigator.share(data);
+}catch(e){}
+return;
+}
+}
+
+document.getElementById("fileResult").innerHTML=
+Array.from(files).map(f=>"<p>"+f.name+" — "+f.size+" octets</p>").join("");
+}
+
+function saveAccount(){
+let name=document.getElementById("username").value.trim();
+let phone=document.getElementById("userphone").value.trim();
+let pin=document.getElementById("pin").value;
+
+if(!name||!phone||!/^[0-9]{4}$/.test(pin)){
+alert("Remplissez tous les champs et choisissez un PIN de 4 chiffres.");
+return;
+}
+
+localStorage.setItem("bag_account",JSON.stringify({name,phone}));
+document.getElementById("accountResult").innerText="Profil enregistré sur cet appareil.";
+}
+
+let account=JSON.parse(localStorage.getItem("bag_account")||"null");
+
+if(account){
+document.getElementById("username").value=account.name;
+document.getElementById("userphone").value=account.phone;
 }
 
 updateBalance();
