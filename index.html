@@ -445,6 +445,18 @@ renderHistory();
 renderMessages();
 
 </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(
+      "/Baggira-lite/service-worker.js"
+    ).then(() => {
+      console.log("Baggira Lite est prêt !");
+    }).catch(error => {
+      console.error("Erreur :", error);
+    });
+  });
+}
+</script>
 </body>
 </html>
